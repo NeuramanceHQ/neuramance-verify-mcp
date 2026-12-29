@@ -1,0 +1,511 @@
+{
+  "server": {
+    "name": "neuramance-verify-mcp",
+    "version": "1.0.0",
+    "protocolVersion": "2024-11-05"
+  },
+  "access_links": {
+    "instant_pass_usd": 19,
+    "instant_pass_url": "https://verify.neuramance.com/go/pass",
+    "free_access_pass_usd": 0,
+    "free_access_pass_url": "https://whop.com/checkout/plan_HQ1oq4wOs8yhe",
+    "storefront_url": "https://verify.neuramance.com/#pricing",
+    "shared_env_key": "NEURAMANCE_API_KEY",
+    "services": {
+      "verify": {
+        "mcp_url": "https://verify.neuramance.com/mcp",
+        "docs_url": "https://verify.neuramance.com/",
+        "pricing_url": "https://verify.neuramance.com/#pricing",
+        "pass_url": "https://verify.neuramance.com/go/pass",
+        "privacy_url": "https://verify.neuramance.com/privacy",
+        "env_key": "VERIFY_API_KEY",
+        "free_tier": "Keyless 30 req/min, up to 3 subjects per batch across all 5 US federal oracles with SHA-256 receipts."
+      },
+      "accesstag": {
+        "mcp_url": "https://accesstag.neuramance.com/mcp",
+        "docs_url": "https://accesstag.neuramance.com/",
+        "pricing_url": "https://accesstag.neuramance.com/pdf-ua-remediation-pricing",
+        "pass_url": "https://accesstag.neuramance.com/go/pass",
+        "whop_pass_url": "https://accesstag.neuramance.com/go/whop_pass",
+        "env_key": "ACCESSTAG_API_KEY",
+        "free_tier": "Keyless ADA Title II / ISO 14289-1 (PDF/UA-1) URL scanner and statutory compliance specification lookup."
+      },
+      "taxpacket": {
+        "mcp_url": "https://taxpacket.neuramance.com/mcp",
+        "docs_url": "https://taxpacket.neuramance.com/",
+        "pricing_url": "https://taxpacket.neuramance.com/#pricing",
+        "quick_pass_url": "https://taxpacket.neuramance.com/go/quick_pass",
+        "whop_pass_url": "https://taxpacket.neuramance.com/go/whop_pass",
+        "env_key": "TAXPACKET_API_KEY",
+        "free_tier": "Keyless public US property assessor lookup & over-assessment appeal estimator (Cook County IL, NYC, TX, Universal US)."
+      }
+    },
+    "disclaimer": "Read-only deterministic verification against public-domain US government registries and public property rolls. Informational software only; not legal, medical, tax, or investment advice."
+  },
+  "upstreams": [
+    {
+      "id": "verify",
+      "url": "https://verify.neuramance.com/mcp",
+      "env_key": "VERIFY_API_KEY",
+      "fallback_tools": [
+        {
+          "name": "verify_sanctions_ofac_bis",
+          "description": "Screen entities or individuals against cached live US Treasury OFAC SDN/ALT and US Commerce BIS 13-List Consolidated Screening List (31 CFR Part 501 & 15 CFR EAR) with optional GLEIF LEI lookup and deterministic SHA-256 compliance receipts. Free tier up to 3 subjects; Instant 30-Day Pass ($19 one-time at https://verify.neuramance.com/go/pass) or Pro ($49/mo at https://verify.neuramance.com/#pricing) up to 25.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "subjects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "country": {
+                      "type": "string",
+                      "maxLength": 3
+                    },
+                    "lei": {
+                      "type": "string",
+                      "maxLength": 20
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                },
+                "description": "Subjects to screen against OFAC SDN and BIS CSL."
+              },
+              "min_match_score": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 1.0
+              },
+              "max_matches_per_subject": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 25
+              },
+              "include_gleif": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "subjects"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "verify_healthcare_oig_npi",
+          "description": "Screen US healthcare providers against cached live HHS OIG LEIE exclusions (42 U.S.C. 1320a-7 & 42 CFR Part 1001) with optional CMS NPPES NPI Registry v2.1 cross-check and canonical SHA-256 audit receipts. Free tier up to 3 providers; Instant 30-Day Pass ($19 one-time at https://verify.neuramance.com/go/pass) or Pro ($49/mo at https://verify.neuramance.com/#pricing) up to 25.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "providers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "npi": {
+                      "type": "string",
+                      "maxLength": 15
+                    },
+                    "firstName": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "lastName": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "organizationName": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 2
+                    }
+                  }
+                },
+                "description": "Healthcare providers to verify against HHS OIG LEIE."
+              },
+              "min_match_score": {
+                "type": "number",
+                "minimum": 0.6,
+                "maximum": 1.0
+              },
+              "verify_npi_registry": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "providers"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "verify_sec_xbrl_facts",
+          "description": "Verify exact integer-cent US-GAAP/IFRS financial facts, balance-sheet identity (Assets == Liabilities + Equity), or specific dollar claims against live SEC EDGAR Inline-XBRL companyfacts & submissions with SHA-256 receipts (17 CFR 232.405). Keyless free tier; unlock Instant 30-Day Pass ($19 one-time at https://verify.neuramance.com/go/pass) or Pro ($49/mo at https://verify.neuramance.com/#pricing) for 300 req/min & 25-item batches.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tickers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                "description": "US stock tickers or 10-digit SEC CIKs (e.g. ['AAPL'])."
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "verify_financials",
+                  "verify_claim",
+                  "list_facts"
+                ]
+              },
+              "form_types": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 10
+                }
+              },
+              "concepts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 100
+                }
+              },
+              "fiscal_year": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2100
+              },
+              "fiscal_period": {
+                "type": "string",
+                "maxLength": 8
+              },
+              "claimed_value_usd": {
+                "type": "number"
+              },
+              "tolerance_cents": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "max_verifications": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 25
+              }
+            },
+            "required": [
+              "tickers"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "verify_fda_ndc_510k",
+          "description": "Verify FDA Drug NDC listings, ongoing Class I/II/III enforcement recalls, and CDRH Medical Device 510(k) Substantial Equivalence clearances against official api.fda.gov registries with canonical SHA-256 verification receipts. Unlock Instant 30-Day Pass ($19 one-time at https://verify.neuramance.com/go/pass) or Pro ($49/mo at https://verify.neuramance.com/#pricing) for 300 req/min & 25-item batches.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "verify_drug_bundle",
+                  "drug_ndc",
+                  "drug_recalls",
+                  "device_510k"
+                ]
+              },
+              "query": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "ndc_code": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "k_number": {
+                "type": "string",
+                "maxLength": 20
+              },
+              "recall_number": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "product_code": {
+                "type": "string",
+                "maxLength": 8
+              },
+              "classification": {
+                "type": "string",
+                "maxLength": 20
+              },
+              "recall_status": {
+                "type": "string",
+                "maxLength": 20
+              },
+              "state": {
+                "type": "string",
+                "maxLength": 2
+              },
+              "max_checks": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              }
+            },
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "verify_federal_register_cfr",
+          "description": "Verify official Federal Register rules, notices, Executive Orders, and CFR citations live from federalregister.gov API v1 with eCFR deep links and SHA-256 audit receipts (44 U.S.C. Chapter 15 & 1 CFR Chapter I). Keyless free tier; unlock Instant 30-Day Pass ($19 one-time at https://verify.neuramance.com/go/pass) or Pro ($49/mo at https://verify.neuramance.com/#pricing) for 300 req/min & 25-item batches.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "document_number": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "query": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "cfr_title": {
+                "type": "string",
+                "maxLength": 4
+              },
+              "cfr_part": {
+                "type": "string",
+                "maxLength": 8
+              },
+              "agency": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "doc_type": {
+                "type": "string",
+                "enum": [
+                  "RULE",
+                  "PRORULE",
+                  "NOTICE",
+                  "PRESDOCU"
+                ]
+              },
+              "max_results": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 25
+              }
+            },
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "accesstag",
+      "url": "https://accesstag.neuramance.com/mcp",
+      "env_key": "ACCESSTAG_API_KEY",
+      "fallback_tools": [
+        {
+          "name": "verify_pdf_url",
+          "description": "Fetch a public HTTPS PDF (max 10 MB, 10s timeout, strict SSRF protection) and run AccessTag's deterministic ISO 14289-1 (PDF/UA-1) and WCAG 2.1 AA audit. Returns clause-by-clause pass/fail verdicts, SHA-256 verification receipt, manual agency vs AccessTag remediation cost comparison, and automated remediation ($19 one-time Single Document Pass at https://accesstag.neuramance.com/go/single_doc or full plans at https://accesstag.neuramance.com).",
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "maxLength": 2048,
+                "description": "Public HTTPS URL pointing directly to a PDF document (%PDF-)."
+              }
+            },
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "get_ada_title_ii_spec",
+          "description": "Return the machine-checked ISO 14289-1 (PDF/UA-1) and WCAG 2.1 AA 10-clause verification rubric, DOJ ADA Title II (28 CFR Part 35) April 26, 2027 deadline facts, AccessTag pricing (starting at $19 one-time Single Document Pass at https://accesstag.neuramance.com/go/single_doc), and NeuramanceHQ/accesstag-ada-pdf-action@v1 GitHub Action CI snippet.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "taxpacket",
+      "url": "https://taxpacket.neuramance.com/mcp",
+      "env_key": "TAXPACKET_API_KEY",
+      "fallback_tools": [
+        {
+          "name": "estimate_property_tax_appeal",
+          "description": "Run deterministic statutory Uniform & Equal $/sqft property tax over-assessment math using live Cook County IL 2026 assessor data (by 14-digit PIN), live NYC DOF 2027 roll (by 10-digit BBL), or universal US/Texas comparables (or sample=true). Returns exact over-assessment gap, estimated annual tax savings vs 25% contingency fee, and filing checklist. Informational software only (not legal/tax representation). Unlock 7-Day Quick Appeal Pass ($19 one-time at https://taxpacket.neuramance.com/go/quick_pass) or $69 DIY evidence packet at https://taxpacket.neuramance.com/#pricing.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "universal",
+                  "cook_county",
+                  "nyc"
+                ],
+                "description": "Jurisdiction analyzer mode (default universal)."
+              },
+              "sample": {
+                "type": "boolean",
+                "description": "When true, run with built-in sample parcel/comparables for the chosen mode."
+              },
+              "pin": {
+                "type": "string",
+                "maxLength": 20,
+                "description": "14-digit Cook County IL PIN (for cook_county mode)."
+              },
+              "bbl": {
+                "type": "string",
+                "maxLength": 20,
+                "description": "10-digit NYC BBL (for nyc mode)."
+              },
+              "tax_rate_pct": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 10.0,
+                "description": "Effective property tax rate percentage (e.g. 2.15)."
+              },
+              "jurisdiction": {
+                "type": "string",
+                "maxLength": 120,
+                "description": "Jurisdiction label for universal mode."
+              },
+              "subject": {
+                "type": "object",
+                "description": "Subject property object with market_value and sqft (universal mode)."
+              },
+              "comparables": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "description": "Array of comparable property objects with market_value and sqft (universal mode)."
+              },
+              "comparables_csv": {
+                "type": "string",
+                "maxLength": 32768,
+                "description": "CSV string of comparable properties with market_value and sqft columns (universal mode)."
+              }
+            },
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "get_supported_counties",
+          "description": "Return supported property tax appeal jurisdictions (Cook County IL, NYC, Harris/Travis/Dallas/Bexar TX, plus Universal US mode) with exact statutory authority, appeal deadlines, uniformity standards, and DIY evidence packet pricing (7-Day Quick Appeal Pass $19 one-time at https://taxpacket.neuramance.com/go/quick_pass or $69 flat at https://taxpacket.neuramance.com/#pricing).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        }
+      ]
+    }
+  ],
+  "local_tools": [
+    {
+      "name": "get_neuramance_access_links",
+      "description": "Return keyless free-tier details, Bearer env var names, $19 Instant 30-Day Pass URLs, and official endpoint links for Neuramance Verify (OFAC/BIS, OIG/NPI, SEC XBRL, FDA, CFR), AccessTag (ADA PDF/UA), and TaxPacket (US property tax appeals).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "all",
+              "verify",
+              "accesstag",
+              "taxpacket"
+            ],
+            "description": "Optional service filter (defaults to all)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

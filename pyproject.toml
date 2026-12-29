@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neuramance-verify-mcp"
+version = "1.0.0"
+description = "Zero-dependency read-only MCP stdio bridge for Neuramance Verify (OFAC/BIS, OIG/NPI, SEC XBRL, FDA, CFR), AccessTag (ADA PDF/UA), and TaxPacket public-record verification endpoints."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Neuramance, LLC", email = "austin@neuramance.com" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "compliance",
+  "ofac",
+  "sanctions",
+  "oig-leie",
+  "sec-xbrl",
+  "openfda",
+  "ada-title-ii",
+  "pdf-ua",
+  "verification"
+]
+
+[project.urls]
+Homepage = "https://verify.neuramance.com/"
+Repository = "https://github.com/NeuramanceHQ/neuramance-verify-mcp"
+
+[project.scripts]
+neuramance-verify-mcp = "neuramance_verify_mcp.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+neuramance_verify_mcp = ["catalog.json"]

@@ -1,0 +1,46 @@
+{
+  "name": "neuramance-verify-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency read-only MCP stdio bridge for Neuramance Verify (OFAC/BIS, OIG/NPI, SEC XBRL, FDA, CFR), AccessTag (ADA PDF/UA), and TaxPacket public-record verification endpoints.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Neuramance, LLC <austin@neuramance.com>",
+  "homepage": "https://verify.neuramance.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NeuramanceHQ/neuramance-verify-mcp.git"
+  },
+  "bin": {
+    "neuramance-verify-mcp": "./bin/neuramance-verify-mcp.mjs"
+  },
+  "files": [
+    "bin/neuramance-verify-mcp.mjs",
+    "src/neuramance_verify_mcp/catalog.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/test_node.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "compliance",
+    "ofac",
+    "sanctions",
+    "oig-leie",
+    "npi",
+    "sec-xbrl",
+    "openfda",
+    "federal-register",
+    "ada-title-ii",
+    "pdf-ua",
+    "property-tax",
+    "verification",
+    "neuramance"
+  ],
+  "dependencies": {}
+}

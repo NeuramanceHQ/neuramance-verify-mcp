@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.neuramance/neuramance-verify-mcp",
+  "title": "Neuramance Verify & Public-Record Compliance MCP Bridge",
+  "description": "Zero-dependency npx/uvx stdio bridge unifying 10 read-only US federal verification (OFAC/BIS, OIG/NPI, SEC XBRL, FDA, CFR), ADA PDF/UA, and public property-tax tools.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/NeuramanceHQ/neuramance-verify-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://verify.neuramance.com/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://verify.neuramance.com/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://accesstag.neuramance.com/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://taxpacket.neuramance.com/mcp"
+    }
+  ]
+}
