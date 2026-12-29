@@ -37,7 +37,8 @@ uvx --from git+https://github.com/NeuramanceHQ/neuramance-verify-mcp neuramance-
 
 All 10 tools work immediately with **zero API keys** (Verify keyless tier: `30 req/min`, up to `3` subjects per batch with SHA-256 audit receipts). For higher throughput (`300 req/min`, `25`-item batches, `250`-row CSV screening):
 
-- **Verify $19 30-Day Instant Pass (one-time, no recurring charge):** https://verify.neuramance.com/go/pass
+- **Unified $19 Neuramance All-Access Pass (one-time, unlocks ALL 7 live Neuramance services with 1 Bearer key):** https://verify.neuramance.com/go/all-access (Whop checkout: https://whop.com/checkout/plan_odyl5zOmR8f5o)
+- **Verify $19 30-Day Instant Pass (Stripe one-time, no recurring charge):** https://verify.neuramance.com/go/pass
 - **Verify Pro / Team / Enterprise Pricing:** https://verify.neuramance.com/#pricing
 - **AccessTag Instant Pass:** https://accesstag.neuramance.com/go/pass (Whop: https://accesstag.neuramance.com/go/whop_pass)
 - **TaxPacket $19 7-Day Quick Appeal Pass:** https://taxpacket.neuramance.com/go/quick_pass (Whop: https://taxpacket.neuramance.com/go/whop_pass)

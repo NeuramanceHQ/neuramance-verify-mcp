@@ -152,6 +152,8 @@ test("local get_neuramance_access_links and both NDJSON and Content-Length stdio
     params: { name: "get_neuramance_access_links", arguments: { service: "verify" } },
   });
   const parsedLocal = JSON.parse(localRes.result.content[0].text);
+  assert.equal(parsedLocal.all_access_pass_url, "https://verify.neuramance.com/go/all-access");
+  assert.equal(parsedLocal.all_access_whop_url, "https://whop.com/checkout/plan_odyl5zOmR8f5o");
   assert.equal(parsedLocal.instant_pass_url, "https://verify.neuramance.com/go/pass");
   assert.equal(parsedLocal.free_access_pass_url, "https://whop.com/checkout/plan_HQ1oq4wOs8yhe");
   assert.deepEqual(Object.keys(parsedLocal.services), ["verify"]);

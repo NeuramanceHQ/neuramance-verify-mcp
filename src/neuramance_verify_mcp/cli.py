@@ -111,6 +111,9 @@ def build_access_links_result(catalog, args):
     payload = {
         "server": catalog["server"]["name"],
         "version": catalog["server"]["version"],
+        "all_access_pass_usd": access["all_access_pass_usd"],
+        "all_access_pass_url": access["all_access_pass_url"],
+        "all_access_whop_url": access["all_access_whop_url"],
         "instant_pass_usd": access["instant_pass_usd"],
         "instant_pass_url": access["instant_pass_url"],
         "free_access_pass_usd": access["free_access_pass_usd"],

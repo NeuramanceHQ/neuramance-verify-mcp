@@ -1,6 +1,6 @@
 {
   "name": "neuramance-verify-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency read-only MCP stdio bridge for Neuramance Verify (OFAC/BIS, OIG/NPI, SEC XBRL, FDA, CFR), AccessTag (ADA PDF/UA), and TaxPacket public-record verification endpoints.",
   "type": "module",
   "license": "MIT",

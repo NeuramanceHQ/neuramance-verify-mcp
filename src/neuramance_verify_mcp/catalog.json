@@ -1,7 +1,7 @@
 {
   "server": {
     "name": "neuramance-verify-mcp",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "protocolVersion": "2024-11-05"
   },
   "access_links": {
@@ -19,7 +19,8 @@
         "pass_url": "https://verify.neuramance.com/go/pass",
         "privacy_url": "https://verify.neuramance.com/privacy",
         "env_key": "VERIFY_API_KEY",
-        "free_tier": "Keyless 30 req/min, up to 3 subjects per batch across all 5 US federal oracles with SHA-256 receipts."
+        "free_tier": "Keyless 30 req/min, up to 3 subjects per batch across all 5 US federal oracles with SHA-256 receipts.",
+        "all_access_url": "https://verify.neuramance.com/go/all-access"
       },
       "accesstag": {
         "mcp_url": "https://accesstag.neuramance.com/mcp",
@@ -28,7 +29,8 @@
         "pass_url": "https://accesstag.neuramance.com/go/pass",
         "whop_pass_url": "https://accesstag.neuramance.com/go/whop_pass",
         "env_key": "ACCESSTAG_API_KEY",
-        "free_tier": "Keyless ADA Title II / ISO 14289-1 (PDF/UA-1) URL scanner and statutory compliance specification lookup."
+        "free_tier": "Keyless ADA Title II / ISO 14289-1 (PDF/UA-1) URL scanner and statutory compliance specification lookup.",
+        "all_access_url": "https://accesstag.neuramance.com/go/all-access"
       },
       "taxpacket": {
         "mcp_url": "https://taxpacket.neuramance.com/mcp",
@@ -37,10 +39,14 @@
         "quick_pass_url": "https://taxpacket.neuramance.com/go/quick_pass",
         "whop_pass_url": "https://taxpacket.neuramance.com/go/whop_pass",
         "env_key": "TAXPACKET_API_KEY",
-        "free_tier": "Keyless public US property assessor lookup & over-assessment appeal estimator (Cook County IL, NYC, TX, Universal US)."
+        "free_tier": "Keyless public US property assessor lookup & over-assessment appeal estimator (Cook County IL, NYC, TX, Universal US).",
+        "all_access_url": "https://taxpacket.neuramance.com/go/all-access"
       }
     },
-    "disclaimer": "Read-only deterministic verification against public-domain US government registries and public property rolls. Informational software only; not legal, medical, tax, or investment advice."
+    "disclaimer": "Read-only deterministic verification against public-domain US government registries and public property rolls. Informational software only; not legal, medical, tax, or investment advice.",
+    "all_access_pass_usd": 19,
+    "all_access_pass_url": "https://verify.neuramance.com/go/all-access",
+    "all_access_whop_url": "https://whop.com/checkout/plan_odyl5zOmR8f5o"
   },
   "upstreams": [
     {
@@ -50,7 +56,7 @@
       "fallback_tools": [
         {
           "name": "verify_sanctions_ofac_bis",
-          "description": "Screen entities or individuals against cached live US Treasury OFAC SDN/ALT and US Commerce BIS 13-List Consolidated Screening List (31 CFR Part 501 & 15 CFR EAR) with optional GLEIF LEI lookup and deterministic SHA-256 compliance receipts. Free tier up to 3 subjects; Instant 30-Day Pass ($19 one-time at https://verify.neuramance.com/go/pass) or Pro ($49/mo at https://verify.neuramance.com/#pricing) up to 25.",
+          "description": "Screen entities or individuals against cached live US Treasury OFAC SDN/ALT and US Commerce BIS 13-List Consolidated Screening List (31 CFR Part 501 & 15 CFR EAR) with optional GLEIF LEI lookup and deterministic SHA-256 compliance receipts. Free tier up to 3 subjects; $19 one-time 30-Day Unified All-Access Pass (1 key across 7 Neuramance services): https://verify.neuramance.com/go/all-access or Stripe https://verify.neuramance.com/go/pass for 300 req/min & 25-item batches",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -106,7 +112,7 @@
         },
         {
           "name": "verify_healthcare_oig_npi",
-          "description": "Screen US healthcare providers against cached live HHS OIG LEIE exclusions (42 U.S.C. 1320a-7 & 42 CFR Part 1001) with optional CMS NPPES NPI Registry v2.1 cross-check and canonical SHA-256 audit receipts. Free tier up to 3 providers; Instant 30-Day Pass ($19 one-time at https://verify.neuramance.com/go/pass) or Pro ($49/mo at https://verify.neuramance.com/#pricing) up to 25.",
+          "description": "Screen US healthcare providers against cached live HHS OIG LEIE exclusions (42 U.S.C. 1320a-7 & 42 CFR Part 1001) with optional CMS NPPES NPI Registry v2.1 cross-check and canonical SHA-256 audit receipts. Free tier up to 3 providers; $19 one-time 30-Day Unified All-Access Pass (1 key across 7 Neuramance services): https://verify.neuramance.com/go/all-access or Stripe https://verify.neuramance.com/go/pass for 300 req/min & 25-item batches",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -162,7 +168,7 @@
         },
         {
           "name": "verify_sec_xbrl_facts",
-          "description": "Verify exact integer-cent US-GAAP/IFRS financial facts, balance-sheet identity (Assets == Liabilities + Equity), or specific dollar claims against live SEC EDGAR Inline-XBRL companyfacts & submissions with SHA-256 receipts (17 CFR 232.405). Keyless free tier; unlock Instant 30-Day Pass ($19 one-time at https://verify.neuramance.com/go/pass) or Pro ($49/mo at https://verify.neuramance.com/#pricing) for 300 req/min & 25-item batches.",
+          "description": "Verify exact integer-cent US-GAAP/IFRS financial facts, balance-sheet identity (Assets == Liabilities + Equity), or specific dollar claims against live SEC EDGAR Inline-XBRL companyfacts & submissions with SHA-256 receipts (17 CFR 232.405). Keyless free tier; $19 one-time 30-Day Unified All-Access Pass (1 key across 7 Neuramance services): https://verify.neuramance.com/go/all-access or Stripe https://verify.neuramance.com/go/pass for 300 req/min & 25-item batches",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -232,7 +238,7 @@
         },
         {
           "name": "verify_fda_ndc_510k",
-          "description": "Verify FDA Drug NDC listings, ongoing Class I/II/III enforcement recalls, and CDRH Medical Device 510(k) Substantial Equivalence clearances against official api.fda.gov registries with canonical SHA-256 verification receipts. Unlock Instant 30-Day Pass ($19 one-time at https://verify.neuramance.com/go/pass) or Pro ($49/mo at https://verify.neuramance.com/#pricing) for 300 req/min & 25-item batches.",
+          "description": "Verify FDA Drug NDC listings, ongoing Class I/II/III enforcement recalls, and CDRH Medical Device 510(k) Substantial Equivalence clearances against official api.fda.gov registries with canonical SHA-256 verification receipts. $19 one-time 30-Day Unified All-Access Pass (1 key across 7 Neuramance services): https://verify.neuramance.com/go/all-access or Stripe https://verify.neuramance.com/go/pass for 300 req/min & 25-item batches",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -294,7 +300,7 @@
         },
         {
           "name": "verify_federal_register_cfr",
-          "description": "Verify official Federal Register rules, notices, Executive Orders, and CFR citations live from federalregister.gov API v1 with eCFR deep links and SHA-256 audit receipts (44 U.S.C. Chapter 15 & 1 CFR Chapter I). Keyless free tier; unlock Instant 30-Day Pass ($19 one-time at https://verify.neuramance.com/go/pass) or Pro ($49/mo at https://verify.neuramance.com/#pricing) for 300 req/min & 25-item batches.",
+          "description": "Verify official Federal Register rules, notices, Executive Orders, and CFR citations live from federalregister.gov API v1 with eCFR deep links and SHA-256 audit receipts (44 U.S.C. Chapter 15 & 1 CFR Chapter I). Keyless free tier; $19 one-time 30-Day Unified All-Access Pass (1 key across 7 Neuramance services): https://verify.neuramance.com/go/all-access or Stripe https://verify.neuramance.com/go/pass for 300 req/min & 25-item batches",
           "inputSchema": {
             "type": "object",
             "properties": {

@@ -102,6 +102,8 @@ class TestNeuramanceVerifyMcp(unittest.TestCase):
             {"jsonrpc": "2.0", "id": 20, "method": "tools/call", "params": {"name": "get_neuramance_access_links", "arguments": {"service": "taxpacket"}}}
         )
         data = json.loads(local["result"]["content"][0]["text"])
+        self.assertEqual(data["all_access_pass_url"], "https://verify.neuramance.com/go/all-access")
+        self.assertEqual(data["all_access_whop_url"], "https://whop.com/checkout/plan_odyl5zOmR8f5o")
         self.assertEqual(data["instant_pass_url"], "https://verify.neuramance.com/go/pass")
         self.assertEqual(data["services"]["taxpacket"]["quick_pass_url"], "https://taxpacket.neuramance.com/go/quick_pass")
         self.assertEqual(list(data["services"].keys()), ["taxpacket"])

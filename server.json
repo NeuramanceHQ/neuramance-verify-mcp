@@ -3,7 +3,7 @@
   "name": "com.neuramance/neuramance-verify-mcp",
   "title": "Neuramance Verify & Public-Record Compliance MCP Bridge",
   "description": "Zero-dependency npx/uvx stdio bridge unifying 10 read-only US federal verification (OFAC/BIS, OIG/NPI, SEC XBRL, FDA, CFR), ADA PDF/UA, and public property-tax tools.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repository": {
     "url": "https://github.com/NeuramanceHQ/neuramance-verify-mcp",
     "source": "github"
