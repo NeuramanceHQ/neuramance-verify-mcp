@@ -1,6 +1,6 @@
 # Neuramance Verify & Public-Record Compliance MCP Bridge
 
-Zero-dependency read-only MCP stdio bridge (`npx` and `uvx`) unifying **10 deterministic compliance & public-record verification tools** across three live Neuramance endpoints with canonical SHA-256 audit receipts:
+Zero-dependency read-only MCP stdio bridge (`npx` and `uvx`) unifying **10 deterministic compliance & public-record verification tools** backed by zero-GMP `0BSD` `%default total` Idris 2 `0`-import Wasm64 kernels (`idris-llvm f78178b2`) across three live Neuramance endpoints with canonical SHA-256 audit receipts:
 
 - **Neuramance Verify** (`https://verify.neuramance.com/mcp`) — US Treasury OFAC SDN/ALT & Commerce BIS 13-List sanctions screening, HHS OIG LEIE + CMS NPPES NPI provider checks, exact-cent SEC EDGAR Inline-XBRL financial fact verification, FDA openFDA NDC/recalls/510(k), and Federal Register / CFR citations.
 - **AccessTag** (`https://accesstag.neuramance.com/mcp`) — ADA Title II (28 CFR Part 35) & ISO 14289-1 (PDF/UA-1) compliance scanner and statutory deadline spec.
@@ -37,8 +37,8 @@ uvx --from git+https://github.com/NeuramanceHQ/neuramance-verify-mcp neuramance-
 
 All 10 tools work immediately with **zero API keys** (Verify keyless tier: `30 req/min`, up to `3` subjects per batch with SHA-256 audit receipts). For higher throughput (`300 req/min`, `25`-item batches, `250`-row CSV screening):
 
-- **Unified $19 Neuramance All-Access Pass (one-time, unlocks ALL 7 live Neuramance services with 1 Bearer key):** https://verify.neuramance.com/go/all-access (Whop checkout: https://whop.com/checkout/plan_odyl5zOmR8f5o)
-- **Verify $19 30-Day Instant Pass (Stripe one-time, no recurring charge):** https://verify.neuramance.com/go/pass
+- **Verify $19 30-Day Instant Pass (Stripe one-time, zero auto-renewal — unlocks all 9 live Neuramance services & 14 OpenVSX extensions):** https://verify.neuramance.com/go/pass
+- **Unified $19 Neuramance All-Access Pass (Whop one-time, 1 Bearer key across all 9 live Neuramance services):** https://verify.neuramance.com/go/all-access (Whop checkout: https://whop.com/checkout/plan_odyl5zOmR8f5o)
 - **Verify Pro / Team / Enterprise Pricing:** https://verify.neuramance.com/#pricing
 - **AccessTag Instant Pass:** https://accesstag.neuramance.com/go/pass (Whop: https://accesstag.neuramance.com/go/whop_pass)
 - **TaxPacket $19 7-Day Quick Appeal Pass:** https://taxpacket.neuramance.com/go/quick_pass (Whop: https://taxpacket.neuramance.com/go/whop_pass)
